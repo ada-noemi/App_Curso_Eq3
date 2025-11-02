@@ -1,0 +1,75 @@
+/* Aplica el fondo al host del componente (cubre la ventana) */
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  background-image: url('/dylan-almaguer/fondo.gif'); /* ruta según README (public/) */
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  color: #222;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Reset local */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Contenedor principal */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+  padding: 36px;
+  text-align: center;
+  animation: fadeInUp .7s ease-out both;
+}
+
+h1 {
+  color: #000;
+  font-size: 2.4rem;
+  margin-bottom: 18px;
+}
+
+h2 {
+  color: #000;
+  font-size: 1.25rem;
+  margin: 20px 0 12px;
+}
+
+.interests-container {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.interest-item {
+  background: #f6f9fb75;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid #e6eef5;
+  transition: transform .22s ease, box-shadow .22s ease;
+  font-weight: 600;
+}
+
+.interest-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(33,110,190,.12);
+}
+
+/* Animación de entrada */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}

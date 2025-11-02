@@ -18,10 +18,10 @@ export class HomeComponent {
       especialidad: 'Desarrollo de Software'
     },
     {
-      nombre: 'Integrante 2',
-      ruta: '/integrante-2',
-      imagen: 'https://via.placeholder.com/300x300/667eea/ffffff?text=Integrante+2',
-      especialidad: 'Pendiente de agregar'
+      nombre: 'Dylan Almaguer',
+      ruta: '/dylan-almaguer',
+      imagen: 'dylan-almaguer/toallin.jpg',
+      especialidad: 'Desarrollo de Software'
     },
     {
       nombre: 'Integrante 3',
