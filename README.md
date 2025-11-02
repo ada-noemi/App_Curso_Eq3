@@ -40,7 +40,7 @@ git checkout -b tu-nombre
 - Cambia un link por tu nombre
 
 ### 7. Prueba que funcione
-- Ve a: `http://localhost:4200/tu-nombre`
+- Ve a: `http://localhost:4200`
 
 ### 8. Sube tus cambios
 ```bash
