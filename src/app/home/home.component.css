@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.home-container {
+  min-height: 100vh;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.titulo-equipo {
+  text-align: center;
+  color: #f5f5f5;
+  font-size: 3rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: -0.5px;
+  position: relative;
+  z-index: 1;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.titulo-equipo::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #888, #666);
+  margin: 1.5rem auto 3rem;
+  border-radius: 2px;
+}
+
+.grid-integrantes {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 1.2rem;
+  max-width: 100%;
+  padding: 0 2rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 1s ease-out;
+  overflow-x: auto;
+}
+
+.card-integrante {
+  flex: 0 0 220px;
+  min-width: 220px;
+  max-width: 220px;
+  background: #333;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.card-integrante::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.card-integrante:hover::before {
+  opacity: 1;
+}
+
+.card-integrante:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.card-imagen {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-imagen::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to top, rgba(51, 51, 51, 0.9) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.card-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: brightness(0.9);
+}
+
+.card-integrante:hover .card-imagen img {
+  transform: scale(1.15);
+  filter: brightness(1.1);
+}
+
+.card-info {
+  padding: 1.2rem 1rem;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.card-info h2 {
+  color: #f5f5f5;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.card-info p {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1400px) {
+  .grid-integrantes {
+    flex-wrap: wrap;
+  }
+
+  .card-integrante {
+    flex: 0 1 calc(33.333% - 1.5rem);
+    min-width: 250px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .titulo-equipo {
+    font-size: 2.5rem;
+  }
+  
+  .grid-integrantes {
+    gap: 2rem;
+  }
+
+  .card-integrante {
+    flex: 0 1 calc(50% - 1rem);
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-container {
+    padding: 2rem 1rem;
+  }
+
+  .titulo-equipo {
+    font-size: 2rem;
+  }
+  
+  .grid-integrantes {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .card-integrante {
+    flex: 1;
+    max-width: 100%;
+  }
+
+  .card-imagen {
+    height: 280px;
+  }
+
+  .card-info h2 {
+    font-size: 1.4rem;
+  }
+}

@@ -1,0 +1,16 @@
+<div class="home-container">
+  <h1 class="titulo-equipo">Equipo 3 - Los Terroristas de la Tech</h1>
+  
+  <div class="grid-integrantes">
+    <div class="card-integrante" *ngFor="let integrante of integrantes">
+      <a [routerLink]="integrante.ruta" class="card-link">
+        <div class="card-imagen">
+          <img [src]="integrante.imagen" [alt]="integrante.nombre">
+        </div>
+        <div class="card-info">
+          <h2>{{ integrante.nombre }}</h2>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
