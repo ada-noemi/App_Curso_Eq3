@@ -1,59 +1,58 @@
-# AppAngular
+# Equipo 3 - Los Terroristas de la Tech
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.4.
+Proyecto colaborativo Angular 20.
 
-## Development server
-
-To start a local development server, run:
+## 🚀 Instalación
 
 ```bash
+git clone https://github.com/ada-noemi/App_Curso_Eq3.git
+cd App_Curso_Eq3
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 📝 Pasos para Integrar tu Proyecto
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### 1. Crea tu rama
 ```bash
-ng generate component component-name
+git checkout -b tu-nombre
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 2. Crea tu carpeta de componente
+- Copia tu carpeta completa a: `src/app/tu-nombre/`
 
+### 3. Copia tus imágenes
+- Copia tus imágenes/videos a: `public/tu-nombre/`
+- En tu HTML cambia `assets/` por `tu-nombre/`
+
+### 4. Agrega tu ruta
+- Edita: `src/app/app.routes.ts`
+- Importa tu componente y agrega tu ruta
+
+### 5. Agrégale a la página principal
+- Edita: `src/app/home/home.component.ts`
+- Actualiza el array `integrantes` con tu info
+
+### 6. Actualiza la navbar
+- Edita: `src/app/navbar/navbar.component.html`
+- Cambia un link por tu nombre
+
+### 7. Prueba que funcione
+- Ve a: `http://localhost:4200/tu-nombre`
+
+### 8. Sube tus cambios
 ```bash
-ng generate --help
+git add .
+git commit -m "Agrega proyecto de [tu-nombre]"
+git push origin tu-nombre
 ```
 
-## Building
+### 9. Crea un Pull Request
+- Ve a GitHub y crea el PR de tu rama a `main`
 
-To build the project run:
+---
 
-```bash
-ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**¡Listo! 💻**
