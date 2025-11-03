@@ -1,0 +1,76 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.fondo {
+background: url('/mairene-espejel/fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 48px 20px;
+    color: #000;
+}
+
+.site-header {
+    width: 100%;
+    max-width: 1100px;
+    margin-bottom: 22px;
+    padding: 0 10px;
+}
+
+h1 {
+    color: #becee1;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.05;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+    margin-bottom: 6px;
+}
+
+h2 {
+    color: #0e0e0e;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 700;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.15);
+}
+
+.container {
+    width: 90%;
+    max-width: 640px;
+    background-color: rgba(255, 255, 255, 0.248);
+    padding: 26px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.container p {
+    color: #15237a;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    margin: 0;
+}
+
+.texto-img {
+    width: min(360px, 90%);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    display: block;
+}
+
+@media (max-width: 420px) {
+    h1 { font-size: 1.6rem; }
+    .container { padding: 18px; gap: 12px; }
+    .texto-img { width: 220px; }
+}
