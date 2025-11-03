@@ -30,10 +30,10 @@ export class HomeComponent {
       especialidad: 'Entornos Virtuales y Negocios Digitales'
     },
     {
-      nombre: 'Integrante 4',
-      ruta: '/integrante-4',
-      imagen: 'https://via.placeholder.com/300x300/667eea/ffffff?text=Integrante+4',
-      especialidad: 'Pendiente de agregar'
+      nombre: 'Misa Cortes',
+      ruta: '/misa-cortes',
+      imagen: 'misa-cortes/Portada.png',
+      especialidad: 'Desarrollo de Software'
     },
     {
       nombre: 'Integrante 5',
