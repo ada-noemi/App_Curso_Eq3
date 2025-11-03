@@ -24,10 +24,10 @@ export class HomeComponent {
       especialidad: 'Desarrollo de Software'
     },
     {
-      nombre: 'Integrante 3',
-      ruta: '/integrante-3',
-      imagen: 'https://via.placeholder.com/300x300/764ba2/ffffff?text=Integrante+3',
-      especialidad: 'Pendiente de agregar'
+      nombre: 'Mairene Espejel',
+      ruta: '/mairene-espejel',
+      imagen: 'mairene-espejel/atardecer.jpg',
+      especialidad: 'Entornos Virtuales y Negocios Digitales'
     },
     {
       nombre: 'Integrante 4',
