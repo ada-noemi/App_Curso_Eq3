@@ -1,58 +1,82 @@
-# Equipo 3 - Los Terroristas de la Tech
 
-Proyecto colaborativo Angular 20.
+# Cómo levantar tu proyecto Angular en Docker desde cero
 
-## 🚀 Instalación
+## 1. Crea estos archivos en la raíz del proyecto:
 
-```bash
-git clone https://github.com/ada-noemi/App_Curso_Eq3.git
-cd App_Curso_Eq3
-npm install
-ng serve
+### Dockerfile
+```dockerfile
+FROM node:18
+RUN npm install -g @angular/cli
+WORKDIR /app
+RUN git clone https://github.com/ada-noemi/App_Curso_Eq3.git .
+RUN npm install && ng build --configuration=production
+# El build queda en /app/dist/app-angular/browser
+```
+
+### Dockerfile.nginx
+```dockerfile
+FROM nginx:alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80
+```
+
+### nginx.conf
+```nginx
+server {
+		listen 80;
+		server_name localhost;
+		root /usr/share/nginx/html;
+		index index.html;
+		location / {
+				try_files $uri $uri/ /index.html;
+		}
+		auth_basic off;
+}
+```
+
+### docker-compose.yml
+```yaml
+version: '3'
+services:
+  angular-build:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./dist:/app/dist
+    command: sh -c "npm install && ng build --configuration=production"
+
+  nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx
+    depends_on:
+      - angular-build
+    ports:
+      - "8081:80"
+    volumes:
+      - ./dist/app-angular/browser:/usr/share/nginx/html
+
+```
+
+## 2. Comandos para limpiar y levantar
+
+Limpia todo:
+```
+docker-compose down --rmi all -v
+```
+
+Construye y ejecuta:
+```
+docker-compose up --build
+```
+
+## 3. Accede a tu app
+
+Abre tu navegador en:
+```
+http://localhost:8081
 ```
 
 ---
-
-## 📝 Pasos para Integrar tu Proyecto
-
-### 1. Crea tu rama
-```bash
-git checkout -b tu-nombre
-```
-
-### 2. Crea tu carpeta de componente
-- Copia tu carpeta completa a: `src/app/tu-nombre/`
-
-### 3. Copia tus imágenes
-- Copia tus imágenes/videos a: `public/tu-nombre/`
-- En tu HTML cambia `assets/` por `tu-nombre/`
-
-### 4. Agrega tu ruta
-- Edita: `src/app/app.routes.ts`
-- Importa tu componente y agrega tu ruta
-
-### 5. Agrégale a la página principal
-- Edita: `src/app/home/home.component.ts`
-- Actualiza el array `integrantes` con tu info
-
-### 6. Actualiza la navbar
-- Edita: `src/app/navbar/navbar.component.html`
-- Cambia un link por tu nombre
-
-### 7. Prueba que funcione
-- Ve a: `http://localhost:4200`
-
-### 8. Sube tus cambios
-```bash
-git add .
-git commit -m "Agrega proyecto de [tu-nombre]"
-git push origin tu-nombre
-```
-
-### 9. Crea un Pull Request
-- Ve a GitHub y crea el PR de tu rama a `main`
-
----
-
-
-**¡Listo! 💻**
+Eso es todo. Así puedes levantar tu proyecto Angular en Docker desde cero, con los archivos y comandos necesarios.
