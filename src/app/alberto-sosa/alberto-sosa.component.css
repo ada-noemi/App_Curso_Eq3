@@ -1,0 +1,99 @@
+/* Variables */
+:root {
+  --gold: #b8860b;
+  --ink: #2b2b2b;
+}
+
+/* Partículas */
+.particles { 
+  position: absolute; 
+  inset: 0; 
+  z-index: 0; 
+  pointer-events: none; 
+}
+
+.particle {
+  position: absolute; 
+  bottom: -20px; 
+  border-radius: 50%;
+  background: rgba(184,134,11,0.8);
+  filter: blur(1px);
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+
+/* Estilo pergamino */
+.scroll {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  padding: 40px;
+  text-align: center;
+  color: var(--ink);
+  background: #fdf5e6;
+  border: 8px solid #d2b48c;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  font-size: 1.4rem;
+  line-height: 1.6;
+  font-family: "Ma Shan Zheng", cursive;
+}
+
+/* Bordes simulando pergamino */
+.scroll::before, .scroll::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 30px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(210,180,140,0.9) 0px,
+    rgba(139,69,19,0.6) 2px,
+    rgba(222,184,135,0.9) 4px
+  );
+}
+.scroll::before { 
+  top: -30px; 
+  border-top-left-radius: 8px; 
+  border-top-right-radius: 8px; 
+}
+.scroll::after { 
+  bottom: -30px; 
+  border-bottom-left-radius: 8px; 
+  border-bottom-right-radius: 8px; 
+}
+
+h1 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 2.6rem;
+  color: var(--ink);
+  margin-bottom: 20px;
+  border-bottom: 3px solid var(--gold);
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+p {
+  margin: 10px 0;
+  font-size: 1.6rem;
+}
+
+/* Fondo global */
+:host {
+  background: url('https://i.pinimg.com/736x/38/01/8c/38018c82159e619e83ff8f2e49a56e3a.jpg') center / cover fixed no-repeat;
+  background-color: #3e2f1c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+}

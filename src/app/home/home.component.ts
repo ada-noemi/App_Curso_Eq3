@@ -36,10 +36,10 @@ export class HomeComponent {
       especialidad: 'Desarrollo de Software'
     },
     {
-      nombre: 'Integrante 5',
-      ruta: '/integrante-5',
-      imagen: 'https://via.placeholder.com/300x300/764ba2/ffffff?text=Integrante+5',
-      especialidad: 'Pendiente de agregar'
+  nombre: 'Alberto Sosa Rivera',
+  descripcion: 'Me gustan las historias del Murim',
+  ruta: '/alberto',
+  especialidad: "infreastructura en redes digitales"
     }
   ];
 }
